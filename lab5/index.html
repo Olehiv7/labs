@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лабораторна робота №5 — Онлайн-магазин</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --ink: #18181b;
+      --muted: #52525b;
+      --line: #e4e4e7;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --code-bg: #f4f4f5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 36px 20px 72px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .header-card,
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 24px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .btn-link {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+
+    h2 {
+      font-size: 17px;
+      margin-bottom: 14px;
+    }
+
+    pre#console-output {
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: var(--ink);
+      white-space: pre-wrap;
+    }
+
+    .tasks-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .task-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .task-row:last-child {
+      border-bottom: none;
+    }
+
+    .task-title {
+      font-size: 14.5px;
+    }
+
+    .task-title code {
+      background: var(--code-bg);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      margin-left: 6px;
+    }
+
+    .task-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-card">
+      <div class="header-top">
+        <div>
+          <h1>Лабораторна робота №5 — Проектування системи класів</h1>
+          <p class="subtitle">Варіант 2: Онлайн-магазин • Вивід у консоль та на сторінку</p>
+        </div>
+        <a class="btn-link" href="../index.html">← На головну</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Вивід у консоль</h2>
+      <pre id="console-output"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Замовлення покупця</h2>
+      <div class="tasks-list" id="orders-list"></div>
+    </section>
+  </div>
+
+  <script type="module" src="index.js"></script>
+</body>
+</html>
