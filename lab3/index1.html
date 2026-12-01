@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лабораторні роботи — Олег Іванів
+
+  </title>
+  <style>
+    :root {
+      --paper: #f6f4ef;
+      --card: #ffffff;
+      --ink: #18181b;
+      --muted: #52525b;
+      --line: #e4e4e7;
+      --accent: #2563eb;
+      --accent-ink: #ffffff;
+      --accent-soft: #eff6ff;
+      --tag-bg: #f4f4f5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--paper);
+      background-image: radial-gradient(var(--line) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 48px 20px;
+    }
+
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .top-bar h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .gh-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .gh-link:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .lab-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 12px 30px -18px rgba(24, 24, 27, 0.25);
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .status {
+      font-size: 13px;
+      font-weight: 600;
+      color: #059669;
+    }
+
+    .lab-card h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .lab-card p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 18px;
+      border-radius: 12px;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-open {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-open:hover {
+      opacity: 0.92;
+    }
+
+    .btn-code {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .btn-code:hover {
+      background: var(--tag-bg);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top-bar">
+      <div>
+        <div class="eyebrow">Olehiv7 • GitHub Pages</div>
+        <h1>Лабораторні роботи</h1>
+      </div>
+      <a class="gh-link" href="https://github.com/Olehiv7/labs" target="_blank" rel="noopener">
+        Репозиторій labs ↗
+      </a>
+    </header>
+
+    <main>
+      <article class="lab-card">
+        <div class="meta-row">
+          <span class="badge">LAB 03</span>
+          <span class="status">● Опубліковано</span>
+        </div>
+        <h2>Адаптивна сітка новин на CSS Grid та SCSS</h2>
+        <p>
+          Адаптивний новинний блок зі змінними, мапами брейкпоїнтів, міксинами та розкладкою на 1, 2 і 4 колонки залежно від ширини екрана.
+        </p>
+        <div class="tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">SCSS</span>
+          <span class="tag">CSS Grid</span>
+          <span class="tag">Responsive</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-open" href="lab3/index.html">Відкрити роботу →</a>
+          <a class="btn btn-code" href="https://github.com/Olehiv7/labs/tree/main/lab3" target="_blank" rel="noopener">
+            Переглянути код
+          </a>
+        </div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>
