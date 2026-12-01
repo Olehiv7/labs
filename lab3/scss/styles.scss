@@ -1,0 +1,162 @@
+// Змінні кольорів
+$primary-color: #005bbb;
+$secondary-color: #ffd500;
+$text-color: #1f2937;
+$muted-color: #6b7280;
+$bg-color: #f8fafc;
+$card-bg: #ffffff;
+$border-color: #e5e7eb;
+
+// Змінні розмірів шрифтів
+$font-size-base: 16px;
+$font-size-sm: 14px;
+$font-size-md: 18px;
+$font-size-lg: 28px;
+
+// Мапа брейкпоінтів
+$breakpoints: (
+  mobile: 576px,
+  tablet: 768px,
+  desktop: 1024px,
+);
+
+@mixin respond-to($breakpoint) {
+  @if map-has-key($breakpoints, $breakpoint) {
+    $value: map-get($breakpoints, $breakpoint);
+    @media (min-width: $value) {
+      @content;
+    }
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: $font-size-base;
+  color: $text-color;
+  background-color: $bg-color;
+  line-height: 1.5;
+}
+
+.site-header {
+  background-color: $primary-color;
+  color: #ffffff;
+  padding: 16px 20px;
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    @include respond-to(tablet) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .logo {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: $font-size-md;
+    font-weight: 700;
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: $font-size-sm;
+
+      &:hover {
+        color: $secondary-color;
+      }
+    }
+  }
+}
+
+.main-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+.news-section {
+  .news-title {
+    font-size: $font-size-lg;
+    margin-bottom: 20px;
+    color: $text-color;
+  }
+
+  // До 767px — 1 колонка
+  .news-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+
+    // 768px – 1023px — 2 колонки
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    // 1024px і більше — 4 колонки
+    @include respond-to(desktop) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.news-card {
+  background-color: $card-bg;
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  &__img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__date {
+    font-size: $font-size-sm;
+    color: $muted-color;
+  }
+
+  &__title {
+    font-size: $font-size-md;
+    line-height: 1.35;
+  }
+
+  &__excerpt {
+    font-size: $font-size-sm;
+    color: $text-color;
+  }
+}
