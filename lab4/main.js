@@ -31,99 +31,79 @@ function processSet(set, callback) {
   }
 }
 
-const maxResult = findMax(14, 29);
-const subResult = subtract(50, 18);
-const sqrtResult = sqrt(144);
-const geomResult = geometricProgression(4, 2, 3);
+function renderLab4() {
+  const maxResult = findMax(14, 29);
+  const subResult = subtract(50, 18);
+  const sqrtResult = sqrt(144);
+  const geomResult = geometricProgression(4, 2, 3);
 
-const divideBy2 = createDivider(2);
-const divResult = divideBy2(20);
+  const divideBy2 = createDivider(2);
+  const divResult = divideBy2(20);
 
-const add = (x, y) => x + y;
-const multiply = (x, y) => x * y;
-const addResult = applyOperation(6, 4, add);
-const mulResult = applyOperation(6, 4, multiply);
+  const add = (x, y) => x + y;
+  const multiply = (x, y) => x * y;
+  const addResult = applyOperation(6, 4, add);
+  const mulResult = applyOperation(6, 4, multiply);
 
-const numbersSet = new Set([10, 20, 30]);
-const setResults = [];
-processSet(numbersSet, (value) => {
-  setResults.push(value * 2);
-});
+  const numbersSet = new Set([10, 20, 30]);
+  const setResults = [];
+  processSet(numbersSet, (value) => {
+    setResults.push(value * 2);
+  });
 
-const consoleLines = [
-  `1. Максимум з 14 і 29: ${maxResult}`,
-  `2. Різниця 50 - 18: ${subResult}`,
-  `3. Квадратний корінь з 144: ${sqrtResult}`,
-  `4. Геометрична прогресія (n=4, a=2, r=3): ${geomResult}`,
-  `5. Ділення 20 на 2 через замикання: ${divResult}`,
-  `6. Додавання 6 + 4: ${addResult}`,
-  `6. Множення 6 * 4: ${mulResult}`,
-  `7. Обробка Set:`,
-  ...setResults.map((val) => `    Елемент * 2 = ${val}`)
-];
+  const lines = [
+    `1. findMax(14, 29) = ${maxResult}`,
+    `2. subtract(50, 18) = ${subResult}`,
+    `3. sqrt(144) = ${sqrtResult}`,
+    `4. geometricProgression(4, 2, 3) = ${geomResult}`,
+    `5. createDivider(2)(20) = ${divResult}`,
+    `6. applyOperation(6, 4, add) = ${addResult}`,
+    `6. applyOperation(6, 4, multiply) = ${mulResult}`,
+    `7. processSet(Set, x => x * 2) = ${setResults.join(", ")}`
+  ];
 
-const terminalText = consoleLines.join("\n");
-console.log(terminalText);
+  const outputText = lines.join("\n");
+  console.log(outputText);
 
-const consoleOutputEl = document.getElementById("console-output");
-if (consoleOutputEl) {
-  consoleOutputEl.textContent = terminalText;
+  const outputEl = document.getElementById("console-output");
+  if (outputEl) {
+    outputEl.textContent = outputText;
+  }
+
+  const items = [
+    { title: "Завдання 1: Максимум двох чисел", call: "findMax(14, 29)", value: String(maxResult) },
+    { title: "Завдання 2: Різниця двох чисел", call: "subtract(50, 18)", value: String(subResult) },
+    { title: "Завдання 3: Квадратний корінь", call: "sqrt(144)", value: String(sqrtResult) },
+    { title: "Завдання 4: Геометрична прогресія", call: "geometricProgression(4, 2, 3)", value: String(geomResult) },
+    { title: "Завдання 5: Замикання-дільник", call: "createDivider(2)(20)", value: String(divResult) },
+    { title: "Завдання 6: Колбек додавання і множення", call: "applyOperation(6, 4, ...)", value: `${addResult}, ${mulResult}` },
+    { title: "Завдання 7: Обробка Set колбеком", call: "processSet(Set, ...)", value: setResults.join(", ") }
+  ];
+
+  const listEl = document.getElementById("tasks-list");
+  if (listEl) {
+    listEl.innerHTML = "";
+    items.forEach((item) => {
+      const row = document.createElement("div");
+      row.className = "task-row";
+
+      const left = document.createElement("div");
+      left.className = "task-title";
+      left.innerHTML = `<strong>${item.title}</strong><code>${item.call}</code>`;
+
+      const right = document.createElement("span");
+      right.className = "task-value";
+      right.textContent = item.value;
+
+      row.appendChild(left);
+      row.appendChild(right);
+      listEl.appendChild(row);
+    });
+  }
 }
 
-const tasksData = [
-  {
-    title: "Завдання 1: Іменована функція — максимум двох чисел",
-    call: "findMax(14, 29)",
-    badge: String(maxResult)
-  },
-  {
-    title: "Завдання 2: Function Expression — віднімання чисел",
-    call: "subtract(50, 18)",
-    badge: String(subResult)
-  },
-  {
-    title: "Завдання 3: Стрілкова функція — квадратний корінь",
-    call: "sqrt(144)",
-    badge: String(sqrtResult)
-  },
-  {
-    title: "Завдання 4: Рекурсія — сума геометричної прогресії",
-    call: "geometricProgression(4, 2, 3)",
-    badge: String(geomResult)
-  },
-  {
-    title: "Завдання 5: Замикання (Closure) — фабрика дільників",
-    call: "createDivider(2)(20)",
-    badge: String(divResult)
-  },
-  {
-    title: "Завдання 6: Callback функція вищого порядку",
-    call: "applyOperation(6, 4, add / multiply)",
-    badge: `${addResult}, ${mulResult}`
-  },
-  {
-    title: "Завдання 7: Ітерація колекції Set з колбеком",
-    call: "processSet(Set, ...)",
-    badge: setResults.join(", ")
-  }
-];
-
-const tasksListEl = document.getElementById("tasks-list");
-if (tasksListEl) {
-  tasksData.forEach((task) => {
-    const row = document.createElement("div");
-    row.className = "task-row";
-
-    const desc = document.createElement("div");
-    desc.className = "task-desc";
-    desc.innerHTML = `<strong>${task.title}</strong> <code>${task.call}</code>`;
-
-    const pill = document.createElement("span");
-    pill.className = "result-pill";
-    pill.textContent = task.badge;
-
-    row.appendChild(desc);
-    row.appendChild(pill);
-    tasksListEl.appendChild(row);
-  });
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", renderLab4);
+} else {
+  renderLab4();
 }

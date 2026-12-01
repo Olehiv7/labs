@@ -6,15 +6,14 @@
   <title>Лабораторна робота №4 — Варіант 2</title>
   <style>
     :root {
-      --bg: #070d16;
-      --surface: #0d1726;
-      --surface-2: #08101c;
-      --border: #1c2e4a;
-      --text: #e6edf7;
-      --muted: #8fa3bf;
-      --accent: #10b981;
-      --accent-soft: rgba(16, 185, 129, 0.14);
-      --code-bg: #142238;
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --ink: #18181b;
+      --muted: #52525b;
+      --line: #e4e4e7;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --code-bg: #f4f4f5;
     }
 
     * {
@@ -26,121 +25,70 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding: 36px 20px 80px;
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 36px 20px 72px;
     }
 
     .container {
-      max-width: 980px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 20px;
     }
 
-    .top-bar {
+    .header-card,
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 24px;
+    }
+
+    .header-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 24px;
+      gap: 12px;
     }
 
-    .top-bar h1 {
+    h1 {
       font-size: 22px;
       margin-bottom: 4px;
     }
 
-    .top-bar p {
+    .subtitle {
       font-size: 14px;
       color: var(--muted);
     }
 
-    .nav-links {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .nav-btn {
+    .btn-link {
+      display: inline-block;
       text-decoration: none;
-      color: var(--text);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
       padding: 8px 14px;
       border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
     }
 
-    .nav-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-    }
-
-    .panel-title {
+    h2 {
       font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      margin-bottom: 14px;
     }
-
-    .panel-title span {
-      color: var(--accent);
-    }
-
-    .terminal {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .terminal-bar {
-      background: #101c2e;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      border-bottom: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .dot.red { background: #ef4444; }
-    .dot.yellow { background: #f59e0b; }
-    .dot.green { background: #10b981; }
 
     pre#console-output {
-      padding: 18px 20px;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13.5px;
-      color: #7dd3fc;
+      font-size: 13px;
+      color: var(--ink);
       white-space: pre-wrap;
-      word-break: break-word;
     }
 
     .tasks-list {
@@ -153,76 +101,61 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(28, 46, 74, 0.7);
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
     }
 
     .task-row:last-child {
       border-bottom: none;
     }
 
-    .task-desc {
+    .task-title {
       font-size: 14.5px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
     }
 
-    .task-desc code {
+    .task-title code {
       background: var(--code-bg);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 6px;
-      font-size: 13px;
-      color: var(--text);
+      font-size: 12.5px;
+      margin-left: 6px;
     }
 
-    .result-pill {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+    .task-value {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 13px;
       font-weight: 700;
-      padding: 4px 12px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
       border-radius: 8px;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="top-bar">
-      <div>
-        <h1>Лабораторна робота №4 — Робота з функціями у JavaScript</h1>
-        <p>Варіант 2 • Результати виводяться у консоль браузера та на сторінку</p>
-      </div>
-      <div class="nav-links">
-        <a class="nav-btn" href="../index.html">← На головну</a>
-        <a class="nav-btn" href="https://github.com/Olehiv7/labs/tree/main/lab4" target="_blank" rel="noopener">Код на GitHub</a>
+    <header class="header-card">
+      <div class="header-top">
+        <div>
+          <h1>Лабораторна робота №4 — Робота з функціями у JavaScript</h1>
+          <p class="subtitle">Варіант 2 • Результати виводяться у консоль та на сторінку</p>
+        </div>
+        <a class="btn-link" href="../index.html">← На головну</a>
       </div>
     </header>
 
-    <section class="panel">
-      <div class="panel-title"><span>●</span> Термінальний вивід (Console Live Output)</div>
-      <div class="terminal">
-        <div class="terminal-bar">
-          <span class="dot red"></span>
-          <span class="dot yellow"></span>
-          <span class="dot green"></span>
-          <span>stdout</span>
-        </div>
-        <pre id="console-output"></pre>
-      </div>
+    <section class="card">
+      <h2>Вивід у консоль</h2>
+      <pre id="console-output"></pre>
     </section>
 
-    <section class="panel">
-      <div class="panel-title"><span>●</span> Реалізовані завдання</div>
+    <section class="card">
+      <h2>Результати завдань</h2>
       <div class="tasks-list" id="tasks-list"></div>
     </section>
   </div>
 
-  <script src="main.js"></script>
+  <script src="main.js" defer></script>
 </body>
 </html>
